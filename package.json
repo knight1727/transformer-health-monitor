@@ -1,0 +1,15 @@
+{
+  "name": "transformer-health-monitor",
+  "version": "1.0.0",
+  "description": "Hot-spot, ageing and cooling-fault monitoring for oil-immersed transformers (IEC 60076-7 thermal model, simulated field devices)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "seed": "node scripts/seed.js",
+    "start": "node src/server.js",
+    "device": "node sim/live.js",
+    "test": "node --test",
+    "experiments": "node scripts/experiments.js"
+  }
+}

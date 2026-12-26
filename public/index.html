@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer health monitor</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<form id="login" class="login" hidden>
+  <h1>Transformer health monitor</h1>
+  <p>Hot-spot temperature, insulation ageing and cooling condition for four simulated transformers.</p>
+  <label for="user">User name</label>
+  <input id="user" name="user" autocomplete="username" required maxlength="64">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+  <p class="error" role="alert"></p>
+  <button class="primary">Sign in</button>
+</form>
+
+<div id="app" hidden>
+  <header class="top">
+    <h1>Transformer health monitor</h1>
+    <p class="clock"><span id="clock"></span> <span class="tag">Simulated data</span></p>
+    <p class="who"><span id="who"></span> <button id="logout" type="button">Sign out</button></p>
+  </header>
+  <p id="offline" class="offline" role="status" hidden></p>
+  <div class="layout">
+    <nav class="fleet" aria-label="Transformers">
+      <h2>Transformers</h2>
+      <div class="scale" aria-hidden="true" id="scale"></div>
+      <ul id="units"></ul>
+      <p class="key"><i class="k-amb"></i>Ambient <i class="k-oil"></i>Top oil <i class="k-hot"></i>Hot spot <i class="k-lim"></i>120 °C limit</p>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="summary" aria-live="polite">
+        <h2 id="name"></h2>
+        <p id="plate" class="plate"></p>
+        <p id="verdict" class="verdict"></p>
+        <dl id="facts" class="facts"></dl>
+      </section>
+      <section aria-labelledby="trend-h">
+        <div class="bar">
+          <h3 id="trend-h">Temperature and load</h3>
+          <fieldset class="range"><legend class="sr">Time range</legend>
+            <label><input type="radio" name="hours" value="24" checked><span>24 h</span></label>
+            <label><input type="radio" name="hours" value="72"><span>3 days</span></label>
+            <label><input type="radio" name="hours" value="168"><span>7 days</span></label>
+          </fieldset>
+        </div>
+        <div id="trend" class="plot"></div>
+        <div id="load" class="plot"></div>
+        <details><summary>Show as table</summary><div class="scroll"><table id="table"></table></div></details>
+      </section>
+      <section aria-labelledby="out-h">
+        <h3 id="out-h">What if the load changes?</h3>
+        <div class="controls">
+          <label for="k">Load <output id="k-out" for="k"></output></label>
+          <input id="k" type="range" min="0" max="150" step="1">
+          <label for="h">Held for</label>
+          <select id="h"><option value="1">1 hour</option><option value="2">2 hours</option><option value="4" selected>4 hours</option><option value="8">8 hours</option></select>
+        </div>
+        <p id="answer" class="answer" aria-live="polite"></p>
+        <div id="outlook" class="plot"></div>
+        <p class="note">Assumes constant load and today's ambient temperature, starting from the last reading.</p>
+      </section>
+    </main>
+    <aside class="alarms" aria-labelledby="al-h">
+      <h2 id="al-h">Alarms</h2>
+      <ol id="alarms"></ol>
+      <section id="log" hidden><h2>Activity log</h2><ul id="audit"></ul></section>
+    </aside>
+  </div>
+  <dialog id="ack">
+    <form method="dialog">
+      <h2>Acknowledge alarm</h2>
+      <p id="ack-what"></p>
+      <label for="note">What did you find or do?</label>
+      <textarea id="note" rows="3" minlength="3" maxlength="300" required></textarea>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" id="ack-cancel">Cancel</button><button class="primary" id="ack-ok" type="submit">Acknowledge</button></div>
+    </form>
+  </dialog>
+</div>
+</body>
+</html>
