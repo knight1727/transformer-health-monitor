@@ -18,8 +18,6 @@ async function shot(name, { width, height, scale = 3, hash, prepare = '', clip }
   });
 }
 await Promise.all([
-  shot('dashboard', { width: 1440, height: 1000, hash: 'TX-03' }),
-  shot('forecast', { width: 1100, height: 1000, hash: 'TX-01', clip: 'section[aria-labelledby=out-h]',
-    prepare: `const k=document.getElementById('k');k.value=125;k.dispatchEvent(new Event('input'));` }),
+  shot('dashboard', { width: 1440, height: 860, hash: 'TX-03' }),
   shot('mobile', { width: 375, height: 812, hash: 'TX-02' }),
 ]);

@@ -43,7 +43,7 @@
       </section>
       <section aria-labelledby="trend-h">
         <div class="bar">
-          <h3 id="trend-h">Temperature and load</h3>
+          <h3 id="trend-h">Temperature</h3>
           <fieldset class="range"><legend class="sr">Time range</legend>
             <label><input type="radio" name="hours" value="24" checked><span>24 h</span></label>
             <label><input type="radio" name="hours" value="72"><span>3 days</span></label>
@@ -51,11 +51,10 @@
           </fieldset>
         </div>
         <div id="trend" class="plot"></div>
-        <div id="load" class="plot"></div>
-        <details><summary>Show as table</summary><div class="scroll"><table id="table"></table></div></details>
+        <details><summary>Load and readings</summary><div id="load" class="plot"></div><div class="scroll"><table id="table"></table></div></details>
       </section>
       <section aria-labelledby="out-h">
-        <h3 id="out-h">What if the load changes?</h3>
+        <h3 id="out-h">Load forecast</h3>
         <div class="controls">
           <label for="k">Load <output id="k-out" for="k"></output></label>
           <input id="k" type="range" min="0" max="150" step="1">
@@ -63,14 +62,14 @@
           <select id="h"><option value="1">1 hour</option><option value="2">2 hours</option><option value="4" selected>4 hours</option><option value="8">8 hours</option></select>
         </div>
         <p id="answer" class="answer" aria-live="polite"></p>
-        <div id="outlook" class="plot"></div>
-        <p class="note">Assumes constant load and today's ambient temperature, starting from the last reading.</p>
+        <details><summary>Forecast chart</summary><div id="outlook" class="plot"></div><p class="note">Assumes constant load and the present ambient temperature.</p></details>
       </section>
     </main>
     <aside class="alarms" aria-labelledby="al-h">
-      <h2 id="al-h">Alarms</h2>
-      <ol id="alarms"></ol>
-      <section id="log" hidden><h2>Activity log</h2><ul id="audit"></ul></section>
+      <h2 id="al-h">Active alarms</h2>
+      <ol id="alarms" class="list"></ol>
+      <details id="past"><summary>Past alarms</summary><ol id="closed" class="list"></ol></details>
+      <details id="log" hidden><summary>Activity log</summary><ul id="audit"></ul></details>
     </aside>
   </div>
   <dialog id="ack">

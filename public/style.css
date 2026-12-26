@@ -66,7 +66,7 @@ main { display: grid; gap: 16px; outline: 0; }
 .plate { color: var(--soft); }
 .verdict { margin: 12px 0 16px; font-size: 1.25rem; line-height: 1.4; max-width: 46ch; }
 .verdict.bad { padding: 12px 14px; background: var(--alarm-wash); border-radius: 4px; max-width: none; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; }
 .facts dt { font-size: .875rem; color: var(--soft); }
 .facts dd { font-size: 1.375rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
 
@@ -102,13 +102,12 @@ input[type=range] { accent-color: var(--ink); min-height: 40px; width: 100%; }
 .answer { font-size: 1.125rem; }
 .note { color: var(--soft); font-size: .875rem; margin-top: 8px; }
 
-#alarms { display: grid; gap: 12px; margin-top: 12px; }
-#alarms li { padding-bottom: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-#alarms b { display: block; }
-#alarms .live b { color: var(--alarm); }
-#alarms p { font-size: .875rem; color: var(--soft); }
-#alarms button { margin-top: 8px; }
-#log { margin-top: 24px; }
+.list { display: grid; gap: 12px; margin-top: 12px; }
+.list li { padding-bottom: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.list b { display: block; }
+.list .live b { color: var(--alarm); }
+.list p { font-size: .875rem; color: var(--soft); }
+.list button { margin-top: 8px; }
 #audit { margin-top: 8px; display: grid; gap: 6px; font-size: .875rem; color: var(--soft); }
 
 dialog { width: min(440px, calc(100% - 32px)); padding: 24px; border: 0; border-radius: 6px; background: var(--panel); color: inherit; }

@@ -85,8 +85,7 @@ function drawSummary() {
   $('verdict').className = `verdict${status(u).bad ? ' bad' : ''}`;
   const rate = u.aged.h / u.aged.span;
   $('facts').replaceChildren(...[
-    ['Hot spot', deg(s.hot_spot)], ['Top oil', deg(s.top_oil)], ['Ambient', deg(s.ambient)], ['Load', pct(s.load)],
-    ['Insulation life used, 7 days', `${u.aged.h.toFixed(0)} h`], ['Compared with design rate', `${rate.toFixed(2)}×`],
+    ['Hot spot', deg(s.hot_spot)], ['Top oil', deg(s.top_oil)], ['Load', pct(s.load)], ['Ageing rate, 7 days', `${rate.toFixed(1)}×`],
   ].map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))));
 }
 
@@ -129,8 +128,13 @@ async function loadOutlook() {
 
 function drawAlarms() {
   const names = Object.fromEntries(ui.fleet.map((u) => [u.id, u.name]));
-  if (!ui.alarms.length) { $('alarms').replaceChildren(el('li', { textContent: 'No alarms have been raised.' })); return; }
-  $('alarms').replaceChildren(...ui.alarms.slice(0, 12).map((a) => {
+  const active = ui.alarms.filter((a) => !a.closed), past = ui.alarms.filter((a) => a.closed).slice(0, 10);
+  $('past').hidden = !past.length;
+  $('past').querySelector('summary').textContent = `Past alarms (${past.length})`;
+  const none = el('li', { textContent: 'None' });
+  $('alarms').replaceChildren(...(active.length ? active.map(card) : [none]));
+  $('closed').replaceChildren(...past.map(card));
+  function card(a) {
     const li = el('li', { className: a.closed ? '' : 'live' }, el('b', { textContent: names[a.tx] ?? a.tx }), KIND[a.kind],
       el('p', { textContent: a.closed ? `${full(a.opened)}, lasted ${span(a.closed - a.opened)}` : `Active since ${full(a.opened)}` }));
     if (a.kind !== 'cooling') li.append(el('p', { textContent: `Peak ${a.peak.toFixed(0)} °C` }));
@@ -142,7 +146,7 @@ function drawAlarms() {
       li.append(b);
     }
     return li;
-  }));
+  }
 }
 
 const guard = (fn) => async (...args) => { try { await fn(...args); } catch (e) { failed(e); } };
@@ -209,6 +213,8 @@ $('ack').querySelector('form').onsubmit = async (ev) => {
   try { await api('ack', { id: ui.ackId, note: $('note').value }); $('ack').close(); await refresh(); }
   catch (e) { $('ack').querySelector('.error').textContent = e.message; }
 };
+// Charts inside a closed panel have no width, so draw them again when it opens.
+document.querySelectorAll('main details').forEach((d) => { d.ontoggle = () => { if (d.open && rows.length) { drawTrend(); if (outlook) drawOutlook(); } }; });
 let resizing;
 addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { if (!$('app').hidden && unit()?.sample) { drawTrend(); if (outlook) drawOutlook(); } }, 150); });
 

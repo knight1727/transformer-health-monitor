@@ -6,13 +6,12 @@ Estimates the winding hot-spot temperature of oil-immersed transformers, tracks 
 
 ![Dashboard](report/figures/dashboard.png)
 
-## What it does
+## Features
 
-- Runs the IEC 60076-7 thermal model on load, ambient and top-oil readings
-- Detects cooling faults by comparing measured and expected oil temperature (self-calibrating CUSUM test)
-- Answers "what if the load changes?" with a time to limit and a permissible load
-- Accepts only signed telemetry and rejects old, repeated or impossible samples
-- Gives operators a dashboard that works on desktop and phone, with viewer and engineer roles
+- Hot-spot estimate from load, ambient and oil temperature
+- Early warning of weak cooling
+- Load forecast: how much, for how long
+- Signed telemetry, user roles and audit log
 
 ## Results in simulation
 
@@ -25,7 +24,7 @@ Estimates the winding hot-spot temperature of oil-immersed transformers, tracks 
 | 30 % | 98.5 % | 15.2 h | 0 % |
 | 40 % | 98.5 % | 13.1 h | 0 % |
 
-200 randomised units per row, fault growing over two days. 1 of 200 healthy units gave a false alarm in 30 days. The method and its limits are in [the report](report/report.pdf).
+200 simulated units per row. Method and limits: [report](report/report.pdf).
 
 ## Run it
 
@@ -37,17 +36,5 @@ npm start         # http://127.0.0.1:4310
 npm run device    # in a second terminal: live simulated devices
 npm test
 ```
-
-`npm run experiments` recreates the numbers in the report. With the server running, `node report/capture.js` and `node report/build.js` rebuild the screenshots and PDF.
-
-## Layout
-
-| Path | Contents |
-|---|---|
-| `src/thermal.js` | Thermal model, ageing, forecast, permissible load |
-| `src/detector.js` | Cooling-fault detector |
-| `src/ingest.js`, `src/server.js`, `src/auth.js` | Telemetry, web API, sessions and keys |
-| `sim/` | Simulated transformers, weather and devices |
-| `public/` | Dashboard |
 
 Developed with AI assistance (Claude).
